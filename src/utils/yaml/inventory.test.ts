@@ -117,6 +117,15 @@ describe('inventario del MechLab de YAML', () => {
     expect(autoPlaceYamlItem(nightstar, empty, core.id).build?.internal.Engine).toBe(core.id);
   });
 
+  // Las cabinas de YAML piden la ranura «Cockpit» y la cabeza tiene «cockpit»: el juego no distingue mayúsculas.
+  // El Command Console ocupa además la ranura general de la cabeza, que el NSR-9J vacío tiene libre.
+  it('las cabinas van en la ranura de cabina, como el Command Console', () => {
+    const cockpits = getYamlInternalChoices(nightstar, empty, 'cockpit').map(choice => choice.id);
+    expect(cockpits).toEqual(expect.arrayContaining(['COMMAND_CONSOLE', 'COCKPIT_SMALL', 'COCKPIT_ARMORED']));
+    expect(placeYamlItem(nightstar, empty, 'COMMAND_CONSOLE', 'head').build?.internal.cockpit).toBe('COMMAND_CONSOLE');
+    expect(getYamlDropZones(nightstar, empty, 'COMMAND_CONSOLE')).toEqual(['head']);
+  });
+
   it('CA8: los colores lineales del mod pasados a sRGB', () => {
     expect(YAML_INVENTORY_FILTERS.find(filter => filter.id === 'ballistic')!.color).toBe('#9781b8');
   });

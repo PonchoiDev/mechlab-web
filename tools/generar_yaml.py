@@ -804,6 +804,12 @@ def construir_objetos(catalogo_juego, reglas, tamanos):
         objeto["slotTypes"] = [tipo for tipo in objeto["slotTypes"] if tipo.lower() not in ocultos] or [RANURA_GENERAL]
         if tiene_etiqueta(categoria, ETIQUETAS_DE_UNA_RANURA):
             objeto["slots"] = 1
+    # Los tipos de ranura son FName, que no distinguen mayúsculas: las cabinas de YAML piden «Cockpit» y la ranura
+    # de la cabeza es «cockpit». Se escriben como la ranura del 'Mech para que la web las compare tal cual.
+    propias = {tipo.lower(): tipo for tipos in RANURAS_PROPIAS_DE_YAML.values() for tipo in tipos}
+    for objeto in objetos.values():
+        if "slotTypes" in objeto:
+            objeto["slotTypes"] = [propias.get(tipo.lower(), tipo) for tipo in objeto["slotTypes"]]
     return objetos
 
 
