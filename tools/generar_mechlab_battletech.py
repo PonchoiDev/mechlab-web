@@ -50,10 +50,13 @@ ETIQUETAS = {
     "unit_armor_low": "Light armor", "unit_hot": "Runs hot", "unit_indirectFire": "Indirect fire",
 }
 CLASES = {"LIGHT": "light", "MEDIUM": "medium", "HEAVY": "heavy", "ASSAULT": "assault"}
-# El jugador puede tener las variantes con unit_release; BLACKLISTED las saca de tiendas y botines. Las
-# de las historias de los Flashpoint (_fp_) y los muñecos de prácticas no llevan unit_release.
-ETIQUETA_DISPONIBLE = "unit_release"
+# BLACKLISTED solo saca una variante de las tiendas y del salvamento al azar: las de la Liga Estelar (Atlas II,
+# GRF-2N, WHM-7A...), los héroes de Heavy Metal y las de otros DLC se consiguen en eventos, cachés y Flashpoints.
+# Se enseñan con la etiqueta «Rare». Nunca son del jugador las copias de las historias de los Flashpoint (_fp_),
+# los muñecos de prácticas, la plantilla y la Blackjack del prólogo.
 ETIQUETA_VETADA = "BLACKLISTED"
+ETIQUETA_RARA = "Rare"
+REGEX_VARIANTES_EXCLUIDAS = re.compile(r"(_fp_|DUMMY|-STARTER$|^MechTemplate$)")
 
 
 def leer(nombre):
@@ -262,7 +265,8 @@ def generar_mech(id_, mech, chasis, movimiento, ids_items, iconos):
         "sprint": andar["MaxSprintDistance"] if andar else None,
         "chassisCost": chasis["Description"].get("Cost", 0),
         "stockCost": mech["Description"].get("Cost", 0),
-        "tags": [texto for etiqueta, texto in ETIQUETAS.items() if etiqueta in etiquetas],
+        "tags": [texto for etiqueta, texto in ETIQUETAS.items() if etiqueta in etiquetas]
+                + ([ETIQUETA_RARA] if ETIQUETA_VETADA in etiquetas else []),
         "locations": {zona: ubicaciones[zona] for zona in UBICACIONES.values()},
         "fixed": fijo,
         "stock": {"armor": {zona: blindaje.get(zona, [0, 0]) for zona in UBICACIONES.values()}, "items": piezas},
@@ -272,9 +276,14 @@ def generar_mech(id_, mech, chasis, movimiento, ids_items, iconos):
 def generar_mechs(mechs, chasis, movimiento, ids_items):
     iconos = {nombre[: -len(".png")] for nombre in os.listdir(RUTA_ICONOS) if nombre.endswith(".png")}
     lista = []
+    # El King Crab de Victoria (el jefe), el CN9-AS y el Panther y el Shadow Hawk del prólogo son copias, con
+    # otra build, del chasis de una variante de tienda: se queda la de tienda.
+    de_tienda = {mech["ChassisID"] for mech in mechs.values()
+                 if ETIQUETA_VETADA not in ((mech.get("MechTags") or {}).get("items") or [])}
     for id_, mech in mechs.items():
         etiquetas = (mech.get("MechTags") or {}).get("items") or []
-        if ETIQUETA_DISPONIBLE not in etiquetas or ETIQUETA_VETADA in etiquetas:
+        vetada = ETIQUETA_VETADA in etiquetas
+        if REGEX_VARIANTES_EXCLUIDAS.search(id_) or (vetada and mech["ChassisID"] in de_tienda):
             continue
         datos_chasis = chasis.get(mech["ChassisID"])
         if not datos_chasis:

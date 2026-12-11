@@ -1621,7 +1621,7 @@
      {
       "id": "bullshark_BSK-MAZ",
       "name": "Bull Shark BSK-MAZ",
-      "inMechLab": false
+      "inMechLab": true
      }
     ],
     "choice": false
