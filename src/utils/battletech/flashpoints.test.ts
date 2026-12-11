@@ -48,7 +48,7 @@ describe('flashpoints de BATTLETECH', () => {
   });
 
   it('CA3: los Mechs de las recompensas, con enlace solo si están en el MechLab', () => {
-    expect(flashpoint('Hourglass').reward?.mechs).toEqual([{ id: 'bullshark_BSK-MAZ', name: 'Bull Shark BSK-MAZ', inMechLab: false }]);
+    expect(flashpoint('Hourglass').reward?.mechs).toEqual([{ id: 'bullshark_BSK-MAZ', name: 'Bull Shark BSK-MAZ', inMechLab: true }]);
     expect(flashpoint('The Steel Beast').reward?.mechs).toEqual([{ id: 'crab__fp_gladiator_BSC-27', name: 'Big Steel Claw BSC-20', inMechLab: false }]);
     expect(flashpoint('Prototype').reward?.mechs).toEqual([{ id: 'raven_RVN-1X', name: 'Raven RVN-1X', inMechLab: true }]);
   });

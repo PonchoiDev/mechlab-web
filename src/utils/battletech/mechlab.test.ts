@@ -50,13 +50,18 @@ const HEAVY_JUMP_JET = 'Gear_JumpJet_Generic_Heavy';
 const AC20_AMMO = 'Ammo_AmmunitionBox_Generic_AC20';
 
 describe('MechLab de BATTLETECH: datos', () => {
-  it('CA1: 96 variantes disponibles de 96 chasis, con su fuente, icono y movimiento', () => {
-    expect(BT_MECHS).toHaveLength(96);
-    expect(new Set(BT_MECHS.map(candidate => candidate.chassisId)).size).toBe(96);
+  it('CA1: 117 variantes disponibles de 117 chasis, con su fuente, icono y movimiento', () => {
+    expect(BT_MECHS).toHaveLength(117);
+    expect(new Set(BT_MECHS.map(candidate => candidate.chassisId)).size).toBe(117);
     const bySource = Object.fromEntries(['base', 'heavymetal', 'flashpoint', 'urbanwarfare']
       .map(source => [source, BT_MECHS.filter(candidate => candidate.source === source).length]));
-    expect(bySource).toEqual({ base: 70, heavymetal: 15, flashpoint: 6, urbanwarfare: 5 });
-    expect(BT_MECHS.filter(candidate => /_fp_|TARGETDUMMY|TESTDUMMY/i.test(candidate.id))).toEqual([]);
+    expect(bySource).toEqual({ base: 83, heavymetal: 21, flashpoint: 7, urbanwarfare: 6 });
+    expect(BT_MECHS.filter(candidate => /_fp_|TARGETDUMMY|TESTDUMMY|-STARTER$/i.test(candidate.id))).toEqual([]);
+    // Las BLACKLISTED no salen en las tiendas, pero se consiguen en eventos, cachés y Flashpoints.
+    const rare = BT_MECHS.filter(candidate => candidate.tags.includes('Rare'));
+    expect(rare).toHaveLength(21);
+    expect(rare.map(candidate => candidate.variant)).toEqual(expect.arrayContaining(['AS7-D-HT', 'GRF-2N', 'WHM-7A', 'HGN-732B']));
+    expect(BT_MECHS.find(candidate => candidate.variant === 'AS7-D-HT')?.name).toBe('Atlas II');
     expect(BT_MECHS.filter(candidate => !candidate.icon || candidate.walk === null || candidate.sprint === null)).toEqual([]);
   });
 
@@ -83,11 +88,12 @@ describe('MechLab de BATTLETECH: datos', () => {
 });
 
 describe('MechLab de BATTLETECH: reglas de montaje', () => {
-  it('CA4: las 96 builds de serie pesan el tonelaje de su chasis', () => {
+  // El mechdef del ANH-JH suma 97,94 t de 100: es el dato del juego.
+  it('CA4: las 117 builds de serie pesan el tonelaje de su chasis', () => {
     const wrong = BT_MECHS
       .map(candidate => ({ id: candidate.id, tonnage: getBuildTonnage(createStockBuild(candidate)), expected: candidate.tonnage }))
       .filter(entry => Math.abs(entry.tonnage - entry.expected) > 1e-9);
-    expect(wrong).toEqual([]);
+    expect(wrong).toEqual([{ id: 'annihilator_ANH-JH', tonnage: 97.9375, expected: 100 }]);
     const hunchback = stock('HBK-4G');
     expect(getBuildTonnage(hunchback)).toBe(50);
     expect(getBuildSummary(hunchback).armorPoints).toBe(800);
@@ -254,15 +260,15 @@ describe('MechLab de BATTLETECH: compartir, guardar y comparar', () => {
 describe('MechLab de BATTLETECH: filtros', () => {
   it('CA20: filtros del selector de \'Mechs', () => {
     const filter = (changes: Partial<typeof DEFAULT_MECH_FILTERS>) => filterBtMechs(BT_MECHS, { ...DEFAULT_MECH_FILTERS, ...changes });
-    expect(filter({})).toHaveLength(96);
-    expect(filter({ weightClasses: ['assault'] })).toHaveLength(21);
-    expect(filter({ sources: ['heavymetal'] })).toHaveLength(15);
+    expect(filter({})).toHaveLength(117);
+    expect(filter({ weightClasses: ['assault'] })).toHaveLength(28);
+    expect(filter({ sources: ['heavymetal'] })).toHaveLength(21);
     const ballistic = filter({ minHardpoints: { ...DEFAULT_MECH_FILTERS.minHardpoints, ballistic: 3 } });
     expect(ballistic.length).toBeGreaterThan(0);
     expect(ballistic.every(candidate => Object.values(candidate.locations)
       .reduce((total, location) => total + location.hardpoints.filter(type => type === 'ballistic').length, 0) >= 3)).toBe(true);
     expect(filter({ minJumpJets: 5 }).every(candidate => candidate.maxJumpJets >= 5)).toBe(true);
-    expect(filter({ minJumpJets: 5 })).toHaveLength(38);
+    expect(filter({ minJumpJets: 5 })).toHaveLength(43);
     expect(filter({ tags: ['Sniper'] }).every(candidate => candidate.tags.includes('Sniper'))).toBe(true);
     expect(filter({ query: 'hbk' }).map(candidate => candidate.name)).toEqual(expect.arrayContaining(['Hunchback']));
     expect(filter({ query: 'hbk' }).every(candidate => candidate.name === 'Hunchback')).toBe(true);

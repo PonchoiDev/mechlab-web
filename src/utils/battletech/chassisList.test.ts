@@ -25,10 +25,10 @@ const filtered = (change: Partial<BtChassisView> = {}, filters: Partial<BtChassi
 
 describe('lista de chasis de BATTLETECH', () => {
   it('CA1: una fila por variante', () => {
-    expect(rows).toHaveLength(96);
-    expect(countBtChassis(rows)).toBe(51);
+    expect(rows).toHaveLength(117);
+    expect(countBtChassis(rows)).toBe(53);
     const bySource = (source: string) => rows.filter(candidate => candidate.mech.source === source).length;
-    expect([bySource('base'), bySource('heavymetal'), bySource('flashpoint'), bySource('urbanwarfare')]).toEqual([70, 15, 6, 5]);
+    expect([bySource('base'), bySource('heavymetal'), bySource('flashpoint'), bySource('urbanwarfare')]).toEqual([83, 21, 7, 6]);
   });
 
   it('CA2: las cifras del HBK-4G vacío', () => {
@@ -62,23 +62,24 @@ describe('lista de chasis de BATTLETECH', () => {
   it('CA4: los filtros del selector y los de las cifras del chasis', () => {
     const atlas = filtered({}, { query: 'atlas' });
     expect(atlas.length).toBeGreaterThan(0);
-    expect(atlas.every(candidate => candidate.chassis === 'Atlas')).toBe(true);
+    expect(atlas.every(candidate => candidate.chassis.startsWith('Atlas'))).toBe(true);
     const tokens = filtered({}, { query: '3e 2m' });
     expect(tokens.length).toBeGreaterThan(0);
     expect(tokens.every(candidate => getHardpointCount(candidate.mech, 'energy') >= 3 && getHardpointCount(candidate.mech, 'missile') >= 2)).toBe(true);
-    expect(filtered({}, { weightClasses: ['light'] })).toHaveLength(20);
-    expect(filtered({}, { sources: ['heavymetal'] })).toHaveLength(15);
+    expect(filtered({}, { weightClasses: ['light'] })).toHaveLength(21);
+    expect(filtered({}, { sources: ['heavymetal'] })).toHaveLength(21);
     const snipers = filtered({}, { tags: ['Sniper'] });
     expect(snipers.length).toBeGreaterThan(0);
     expect(snipers.every(candidate => candidate.mech.tags.includes('Sniper'))).toBe(true);
     expect(filtered({}, { minJumpJets: 6 }).every(candidate => candidate.jumpJets >= 6)).toBe(true);
-    expect(filtered({ minTons: 20, maxTons: 35 })).toHaveLength(20);
-    expect(filtered({ minSprint: 200 })).toHaveLength(84);
+    expect(filtered({ minTons: 20, maxTons: 35 })).toHaveLength(21);
+    expect(filtered({ minSprint: 200 })).toHaveLength(100);
   });
 
   it('CA5: el orden por columnas', () => {
-    expect(sortBtChassisRows(rows, { key: 'sprint', dir: 'desc' })[0].sprint).toBe(350);
-    expect(sortBtChassisRows(rows, { key: 'freeTonnage', dir: 'desc' })[0].mech.variant).toBe('ANH-1A');
+    // El RVN-3X corre más por su TSM.
+    expect(sortBtChassisRows(rows, { key: 'sprint', dir: 'desc' })[0].sprint).toBe(360);
+    expect(sortBtChassisRows(rows, { key: 'freeTonnage', dir: 'desc' })[0].mech.variant).toBe('AS7-D-HT');
     const byName = sortBtChassisRows(rows, { key: 'name', dir: 'asc' });
     expect(byName[0].chassis.localeCompare(byName[byName.length - 1].chassis)).toBeLessThan(0);
     const sprint = toggleColumnSort(DEFAULT_BT_CHASSIS_VIEW.sort, 'sprint');
