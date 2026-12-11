@@ -137,7 +137,7 @@ No usa base de datos ni backend propio: las builds guardadas viven en el `localS
 - Filtros por tipo (cadenas, ruedas, torreta) y por nombre, y orden por daño, blindaje, tonelaje o velocidad. La vista va en el enlace.
 
 **Lista de chasis de BATTLETECH**
-- Página propia (`/battletech/chassis/`) con las 96 variantes y las cifras de su chasis vacío: toneladas, anclajes, tonelaje libre, armadura, estructura, distancia de andar y de correr, retrorreactores, estabilidad, cuerpo a cuerpo, DFA y fuente, con su equipo fijo.
+- Página propia (`/battletech/chassis/`) con las 117 variantes y las cifras de su chasis vacío: toneladas, anclajes, tonelaje libre, armadura, estructura, distancia de andar y de correr, retrorreactores, estabilidad, cuerpo a cuerpo, DFA y fuente, con su equipo fijo.
 - Los filtros del selector de 'Mechs de BATTLETECH, tonelaje mínimo y máximo, distancia de correr mínima y orden por cualquier columna. Cada variante abre su build de serie en el MechLab, y la vista va en el enlace.
 
 **Armas y equipo de BATTLETECH**

@@ -9,6 +9,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: '2026-12-11-battletech-rare-mechs',
+    date: '2026-12-11',
+    title: 'Rare BATTLETECH Mechs',
+    items: [
+      'The BATTLETECH MechLab and Chassis list now have the 21 rare variants that never show up in stores: the Star League Atlas II AS7-D-HT, Griffin GRF-2N, Warhammer WHM-7A, Highlander HGN-732B, BattleMaster BLR-1GB and the rest, the Heavy Metal heroes and the special Marauders, Warhammers and Archers. They are tagged Rare, so the tag filter can list them',
+      'Flashpoint rewards like the Bull Shark BSK-MAZ now link to the MechLab'
+    ]
+  },
+  {
     id: '2026-11-28-exact-tonnage',
     date: '2026-11-28',
     title: 'Builds at exact tonnage',
