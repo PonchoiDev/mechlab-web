@@ -56,7 +56,7 @@ describe('MechLab de BATTLETECH: datos', () => {
     const bySource = Object.fromEntries(['base', 'heavymetal', 'flashpoint', 'urbanwarfare']
       .map(source => [source, BT_MECHS.filter(candidate => candidate.source === source).length]));
     expect(bySource).toEqual({ base: 83, heavymetal: 21, flashpoint: 7, urbanwarfare: 6 });
-    expect(BT_MECHS.filter(candidate => /_fp_|TARGETDUMMY|TESTDUMMY|-STARTER$/i.test(candidate.id))).toEqual([]);
+    expect(BT_MECHS.filter(candidate => /_fp_|TARGETDUMMY|TESTDUMMY/i.test(candidate.id) || candidate.id.endsWith('-STARTER'))).toEqual([]);
     // Las BLACKLISTED no salen en las tiendas, pero se consiguen en eventos, cachés y Flashpoints.
     const rare = BT_MECHS.filter(candidate => candidate.tags.includes('Rare'));
     expect(rare).toHaveLength(21);
