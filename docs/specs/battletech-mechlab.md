@@ -31,7 +31,8 @@ El juego base trae JSON sueltos en `BattleTech_Data/StreamingAssets/data/`. Los 
 
 **Decisiones sobre los datos:**
 
-- **Variantes disponibles:** las que llevan `unit_release` en `MechTags` y no llevan `BLACKLISTED`. Así quedan fuera las de las historias de los Flashpoint (`_fp_`), los muñecos de prácticas (`TARGETDUMMY`, `TESTDUMMY`) y las variantes de jefes. Son 96: 70 del juego base, 15 de Heavy Metal, 6 de Flashpoint y 5 de Urban Warfare, cada una con su propio chasis.
+- **Variantes disponibles:** todas menos las que nunca son del jugador: las copias de las historias de los Flashpoint (`_fp_`), los muñecos de prácticas (`TARGETDUMMY`, `TESTDUMMY`), la plantilla, la Blackjack del prólogo (`STARTER`) y las variantes `BLACKLISTED` que comparten chasis con una de tienda (el King Crab de Victoria, el CN9-AS y el Panther y el Shadow Hawk del prólogo). `BLACKLISTED` solo saca una variante de las tiendas y del salvamento al azar: las de la Liga Estelar (Atlas II, GRF-2N, WHM-7A...), los héroes de Heavy Metal y las de otros DLC se consiguen en eventos, cachés y Flashpoints, y llevan la etiqueta «Rare». Son 117: 83 del juego base, 21 de Heavy Metal, 7 de Flashpoint y 6 de Urban Warfare, cada una con su propio chasis; 21 son raras.
+- **Peso de serie del ANH-JH:** su mechdef suma 97,94 t de 100 (23,5 de chasis, 14,44 de blindaje y 60 de equipo). Es el dato del juego y no se completa.
 - **Id de la variante:** el del mechdef sin `mechdef_` (`hunchback_HBK-4G`). Los enlaces aceptan también el nombre de la variante (`HBK-4G`).
 - **Componentes:** quedan fuera los ataques cuerpo a cuerpo y DFA (`Weapon_MeleeAttack`, `Weapon_DFAAttack`), el láser imaginario de la IA, las armas `_SPECIAL-Victoria`, el arma interna de los morteros (`Weapon_Mortar_*`; el jugador monta el `Gear_Mortar_*`), las plantillas y el módulo de los muñecos.
 - **`BLACKLISTED` en un componente no lo descarta:** solo lo saca de las tiendas aleatorias. Lo llevan el Gauss, los láseres ER y de pulsos y el disipador doble, que se pueden montar.
@@ -95,10 +96,10 @@ El juego base trae JSON sueltos en `BattleTech_Data/StreamingAssets/data/`. Los 
 
 | # | Dado | Cuando | Entonces |
 |---|---|---|---|
-| CA1 | Los datos | se cargan | hay 96 variantes (70 Base, 15 Heavy Metal, 6 Flashpoint y 5 Urban Warfare) de 96 chasis, ninguna `_fp_`, `TARGETDUMMY` ni `TESTDUMMY`; todas tienen icono, andar y correr |
+| CA1 | Los datos | se cargan | hay 117 variantes (83 Base, 21 Heavy Metal, 7 Flashpoint y 6 Urban Warfare) de 117 chasis, ninguna `_fp_`, `TARGETDUMMY`, `TESTDUMMY` ni `STARTER`; las 21 `BLACKLISTED` (entre ellas el Atlas II AS7-D-HT, el GRF-2N y el WHM-7A) llevan la etiqueta «Rare» y ninguna comparte chasis con otra; todas tienen icono, andar y correr |
 | CA2 | Los objetos | se cargan | hay 210 armas (167 Base y 43 Heavy Metal), 16 cajas de munición, 8 disipadores, 4 retrorreactores y 72 mejoras; ninguno es un ataque cuerpo a cuerpo, el láser de la IA, `_SPECIAL-` ni una plantilla; el Gauss y el disipador doble están |
 | CA3 | `Weapon_Laser_MediumLaser_2-Magna` | se consulta | se llama «M Laser + +», con 2 «+», nombre base «M Laser» y fabricante Magna |
-| CA4 | Las 96 builds de serie | se pesan | todas pesan exactamente el tonelaje de su chasis; el HBK-4G pesa 50 t con 800 puntos de blindaje (10 t) |
+| CA4 | Las 117 builds de serie | se pesan | todas pesan exactamente el tonelaje de su chasis, salvo el ANH-JH, que pesa 97,9375 t como su mechdef; el HBK-4G pesa 50 t con 800 puntos de blindaje (10 t) |
 | CA5 | El HBK-4G de serie | se monta un arma | un Medium Laser no cabe en el brazo izquierdo (su anclaje Energy está ocupado) ni en el torso derecho (no tiene anclajes Energy); un cuarto AC/2 no cabe en el torso derecho; un Small Laser (Support) no cabe en un anclaje Energy libre |
 | CA6 | El HBK-4G vacío | se montan componentes | un disipador doble ocupa 3 ranuras; en una pierna (4 ranuras) caben uno doble y uno simple, pero no dos dobles |
 | CA7 | Cualquier 'Mech | se monta equipo | un giroscopio solo va en el torso central, una mejora de cabina solo en la cabeza y un retrorreactor no va ni en los brazos ni en la cabeza |
@@ -114,7 +115,7 @@ El juego base trae JSON sueltos en `BattleTech_Data/StreamingAssets/data/`. Los 
 | CA17 | Una build | se codifica y se decodifica | sale la misma build; un código roto da null; lo que ya no cabe se descarta; `?mech=HBK-4G` abre la build de serie |
 | CA18 | Las builds guardadas | se exportan / se importa un archivo de MW5 | el archivo lleva `game: "battletech"` / el de MW5 se rechaza |
 | CA19 | Dos builds | se comparan | la tabla dice qué lado gana en cada cifra, y en el calor gana el más bajo |
-| CA20 | El selector de 'Mechs | se filtra | por clase Assault salen 21; por fuente Heavy Metal, 15; con al menos 3 anclajes Ballistic, solo los que los tienen; con al menos 5 retrorreactores, los 38 que admiten 5 o más (todos los chasis admiten de 2 a 8); buscar «hbk» encuentra los Hunchback |
+| CA20 | El selector de 'Mechs | se filtra | por clase Assault salen 28; por fuente Heavy Metal, 21; con al menos 3 anclajes Ballistic, solo los que los tienen; con al menos 5 retrorreactores, los 43 que admiten 5 o más (todos los chasis admiten de 2 a 8); buscar «hbk» encuentra los Hunchback |
 | CA21 | El selector de objetos | se filtra | la pestaña Energy solo enseña armas Energy; la versión + + solo las de 2 «+»; la fuente Heavy Metal solo las suyas; el equipo `BUILT-IN` no sale; ordenar por daño pone primero el de más daño |
 | CA22 | El RFL-3C (referencia del juego) | se consulta | sus máximos de blindaje y su estructura son los del juego: cabeza 45 y S 16, torso central 200 y 100 detrás con S 100, torsos laterales 140 y 70 con S 70, brazos 100 con S 50, piernas 140 con S 70; su rol de serie es Sniper |
 | CA23 | El RFL-3C reequipado como en la captura del juego (4 UAC/2 + + en los brazos, 4 Jump Jet (H) en el torso central, 4 AC/2 Ammo en las piernas, el Rangefinder Suite fijo y el blindaje 45, 75/20, 100/20, 80 y 70) | se calcula | pesa 60 de 60 t y el resumen de anclajes es 4/4 Ballistic, 0/4 Energy, 0/0 Missile, 0/0 Support y 4/4 retrorreactores |
@@ -149,7 +150,7 @@ El juego base trae JSON sueltos en `BattleTech_Data/StreamingAssets/data/`. Los 
 ## Resultado
 
 - **Orden seguido:** esta especificación, los tests de los criterios de aceptación (que fallaban), los datos, la lógica y la interfaz, en commits separados.
-- **Datos:** 96 variantes de 96 chasis (70 del juego base, 15 de Heavy Metal, 6 de Flashpoint y 5 de Urban Warfare) y 310 objetos: 210 armas (167 del juego base y 43 de Heavy Metal), 16 cajas de munición, 8 disipadores, 4 retrorreactores y 72 mejoras. 52 iconos de chasis. `mechs.json` pesa 220 KB y `items.json` 176 KB; el bundle de la página, 54 KB comprimido.
+- **Datos:** 117 variantes de 117 chasis (83 del juego base, 21 de Heavy Metal, 7 de Flashpoint y 6 de Urban Warfare) y 310 objetos: 210 armas (167 del juego base y 43 de Heavy Metal), 16 cajas de munición, 8 disipadores, 4 retrorreactores y 72 mejoras. 52 iconos de chasis. `mechs.json` pesa 220 KB y `items.json` 176 KB; el bundle de la página, 54 KB comprimido.
 - **Comprobación de las reglas:** las 96 builds de serie pesan exactamente el tonelaje de su chasis, y todas cumplen las reglas de ranuras, anclajes, ubicaciones y retrorreactores con el equipo fijo contado.
 - **Tests:** los 21 criterios están en `src/utils/battletech/mechlab.test.ts` y pasan, con uno más de la ubicación y la pestaña que se abren.
 - **Interfaz:** comprobada en el navegador a 1440 × 900 y a 390 × 844: el selector con los filtros, montar un AC/10 en el HBK-4G (con los avisos de sobrepeso y munición), el selector de equipo con sus filtros y «Fits here», el tablero con el equipo fijo del MAD-3R, repartir el blindaje, un enlace `?b=` y otro `?mech=PXH-1K`, guardar una build, My builds y la comparación.

@@ -139,7 +139,7 @@ There is no database or custom backend: saved builds live in the browser's `loca
 - Filters by type (tracked, wheeled, turret) and name, and sort by damage, armor, tonnage or speed. The view goes in the link.
 
 **BATTLETECH chassis list**
-- Its own page (`/battletech/chassis/`) with all 96 variants and the stats of their empty chassis: tons, hardpoints, free tonnage, armor, structure, walk and sprint distance, jump jets, stability, melee, DFA and source, with their fixed equipment.
+- Its own page (`/battletech/chassis/`) with all 117 variants and the stats of their empty chassis: tons, hardpoints, free tonnage, armor, structure, walk and sprint distance, jump jets, stability, melee, DFA and source, with their fixed equipment.
 - The BATTLETECH 'Mech picker filters, minimum and maximum tonnage, minimum sprint distance and sorting by any column. Every variant opens its stock build in the MechLab, and the view goes in the link.
 
 **BATTLETECH weapons and equipment**

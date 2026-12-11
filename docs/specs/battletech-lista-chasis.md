@@ -49,11 +49,11 @@ La disipación (30) y el calor máximo (100) del chasis vacío son iguales en to
 
 | # | Dado | Cuando | Entonces |
 |---|---|---|---|
-| CA1 | Los 'Mechs | se cargan las filas | son 96 variantes de 51 chasis: 70 del juego base, 15 de Heavy Metal, 6 de Flashpoint y 5 de Urban Warfare |
+| CA1 | Los 'Mechs | se cargan las filas | son 117 variantes de 53 chasis: 83 del juego base, 21 de Heavy Metal, 7 de Flashpoint y 6 de Urban Warfare |
 | CA2 | El HBK-4G | se consulta su fila | Hunchback, medium, 50 t, 2E 3B 0M 1S, 31,5 t libres, 1045 de armadura, 416 de estructura, 120 m andando y 200 corriendo, 4 retrorreactores, 130 de estabilidad, 80 de cuerpo a cuerpo y 65 de DFA, del juego base y sin equipo fijo |
 | CA3 | El FLE-15 y el RVN-1X | se consultan sus filas | FLE-15: Heavy Metal, 5 anclajes de apoyo y Targeting Baffle ×2. RVN-1X: Urban Warfare y X-1 EW Equipment |
-| CA4 | Las filas | se busca «atlas» / «3e 2m» / se filtra por Light / Heavy Metal / el rol Sniper / al menos 6 retrorreactores / de 20 a 35 t / al menos 200 m corriendo | todas son Atlas / todas tienen al menos 3E y 2M / 20 / 15 / todas tienen la etiqueta Sniper / todas admiten 6 o más / 20 / 84 |
-| CA5 | Las filas | se ordenan por Sprint / Free t / nombre / Sprint dos veces | la primera corre 350 m / la primera es el ANH-1A (76,5 t) / de la A a la Z por chasis / la primera es la que menos corre |
+| CA4 | Las filas | se busca «atlas» / «3e 2m» / se filtra por Light / Heavy Metal / el rol Sniper / al menos 6 retrorreactores / de 20 a 35 t / al menos 200 m corriendo | todas son Atlas / todas tienen al menos 3E y 2M / 21 / 21 / todas tienen la etiqueta Sniper / todas admiten 6 o más / 21 / 100 |
+| CA5 | Las filas | se ordenan por Sprint / Free t / nombre / Sprint dos veces | la primera corre 360 m (el RVN-3X, con su TSM) / la primera es el Atlas II AS7-D-HT (78 t) / de la A a la Z por chasis / la primera es la que menos corre |
 | CA6 | La URL | se lee y se vuelve a escribir | `?q=atlas&class=assault&source=base,heavymetal&role=Sniper,Tank&min=3e,2m,1s&jj=4&tmin=20&tmax=35&sprint=200&sort=sprint&dir=asc` se conserva igual; sin parámetros, la vista por defecto y una URL vacía; lo que no se conoce se ignora |
 | CA7 | El HBK-4G | se enlaza al MechLab | `/battletech/?mech=HBK-4G` |
 
