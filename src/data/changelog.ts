@@ -9,6 +9,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: '2026-12-11-yaml-cockpits',
+    date: '2026-12-11',
+    title: 'YAML cockpits',
+    items: [
+      'The YAML MechLab can mount every cockpit again: Command Console, Small, Small Advanced, Armored, Primitive, Hotseat and Slic Suite go in the head cockpit slot from the inventory or from the slot itself, instead of failing with no free slot'
+    ]
+  },
+  {
     id: '2026-12-11-battletech-rare-mechs',
     date: '2026-12-11',
     title: 'Rare BATTLETECH Mechs',
